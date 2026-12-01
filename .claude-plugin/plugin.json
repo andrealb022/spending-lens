@@ -1,0 +1,10 @@
+{
+  "name": "spending-lens",
+  "version": "1.0.0",
+  "description": "Analyses bank and payment-app exports into an offline HTML report: spending by category, subscriptions and price increases, bank costs, anomalies, possible Italian 730 deductions.",
+  "author": { "name": "andrealb022", "url": "https://github.com/andrealb022" },
+  "homepage": "https://github.com/andrealb022/spending-lens",
+  "repository": "https://github.com/andrealb022/spending-lens",
+  "license": "MIT",
+  "keywords": ["personal-finance", "bank-statement", "subscriptions", "budget", "italy", "fineco", "revolut", "n26", "claude-skill", "agent-skills"]
+}

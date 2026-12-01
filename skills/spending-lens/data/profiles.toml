@@ -1,0 +1,121 @@
+# Bank and app export profiles.
+#
+# A profile is chosen when every column in `signature` is in the file's header
+# row (case and spacing ignored). Files that match no profile go through the
+# generic column detector (synonyms at the bottom of this file).
+#
+# `verified = true` only when the column layout was confirmed against a real
+# export documented in a public source (listed under `sources`).
+
+[[profile]]
+id = "fineco"
+name = "Fineco"
+verified = true
+signature = ["Data_Operazione", "Entrate", "Uscite", "Descrizione_Completa"]
+date = ["Data_Operazione", "Data_Valuta"]
+inflow = "Entrate"
+outflow = "Uscite"
+description = ["Descrizione_Completa", "Descrizione"]
+status = "Stato"
+skip_status = ["autorizzato"]
+notes = "Excel export (Conto > Movimenti > Esporta). Uscite are already negative; 'Autorizzato' rows are not booked yet."
+sources = [
+  "https://github.com/giacman/conti-casa",
+  "https://github.com/Capobuf/Cash/issues/96",
+]
+
+[[profile]]
+id = "revolut"
+name = "Revolut"
+verified = true
+signature = ["Type", "Product", "Started Date", "Completed Date", "Description", "Amount", "Fee", "Currency", "State"]
+date = ["Completed Date", "Started Date"]
+amount = "Amount"
+fee = "Fee"
+currency = "Currency"
+description = ["Description"]
+kind = "Type"
+status = "State"
+keep_status = ["completed"]
+internal_kinds = ["exchange", "topup"]
+notes = "CSV statement from the app or web. One file per currency account. Fee is a positive number charged on top of Amount."
+sources = [
+  "https://sources.debian.org/src/ledger-autosync/1.2.0-1/examples/plugins/revolut.py",
+  "https://community.revolut.com/t/since-october-2021-csv-exports-stopped-including-exchange-rate-information/210423",
+]
+
+[[profile]]
+id = "n26"
+name = "N26"
+verified = true
+signature = ["Booking Date", "Partner Name", "Amount (EUR)"]
+date = ["Booking Date", "Value Date"]
+amount = "Amount (EUR)"
+description = ["Partner Name", "Payment Reference"]
+kind = "Type"
+notes = "CSV export, current format."
+sources = ["https://beta.pkg.go.dev/github.com/PAF13/com_n26"]
+
+[[profile]]
+id = "n26-legacy"
+name = "N26 (older export)"
+verified = true
+signature = ["Date", "Payee", "Transaction type", "Amount (EUR)"]
+date = ["Date"]
+amount = "Amount (EUR)"
+description = ["Payee", "Payment reference"]
+kind = "Transaction type"
+notes = "CSV export used before the current format."
+sources = ["https://sources.debian.org/src/ledger-autosync/1.2.0-1/examples/plugins/n26.py"]
+
+[[profile]]
+id = "banco-bpm"
+name = "Banco BPM (YouWeb)"
+verified = true
+signature = ["Data Contabile", "Importo", "Divisa", "Causale / Descrizione"]
+date = ["Data Contabile", "Data Valuta"]
+amount = "Importo"
+currency = "Divisa"
+description = ["Causale / Descrizione"]
+status = "Stato"
+skip_status = ["non contabilizzat", "in attesa", "autorizzat", "prenotat"]
+notes = "YouWeb 'Saldo e movimenti' Excel export, sheet movimentiConto. One signed amount column."
+sources = ["https://github.com/letsrebase/rebase/pull/812"]
+
+[[profile]]
+id = "paypal"
+name = "PayPal (English headers)"
+verified = true
+signature = ["Date", "Time", "TimeZone", "Name", "Type", "Status", "Currency", "Gross"]
+date = ["Date"]
+amount = "Net"
+fallback_amount = "Gross"
+currency = "Currency"
+description = ["Name", "Type"]
+kind = "Type"
+status = "Status"
+keep_status = ["completed"]
+internal_kinds = ["deposit", "withdrawal", "transfer", "currency conversion", "hold", "authorization", "funding"]
+notes = "Activity download (CSV). Bank lines that only fund PayPal payments are marked as transfers when the PayPal file is analysed too. PayPal exports with Italian headers are read by the generic detector."
+sources = [
+  "https://github.com/itzbnny/paypal-budget-agent/issues/6",
+  "https://exploremydata.com/dashboards/paypal-dashboard",
+]
+
+# ---------------------------------------------------------------------------
+# Generic detector: header synonyms (lower case, compared after trimming).
+# The first match in each list wins.
+
+[generic]
+date = ["data contabile", "data operazione", "data_operazione", "data registrazione", "data movimento",
+        "booking date", "completed date", "date", "data", "data valuta", "data_valuta", "value date"]
+description = ["descrizione completa", "descrizione_completa", "descrizione operazione", "descrizione operazioni",
+               "causale / descrizione", "descrizione", "dettagli", "causale", "operazione", "description",
+               "partner name", "payee", "name", "nome", "payment reference", "beneficiario", "esercente"]
+amount = ["importo (eur)", "importo in euro", "importo euro", "importo", "amount (eur)", "amount", "netto", "net", "lordo", "gross"]
+inflow = ["entrate", "accrediti", "accrediti (euro)", "avere", "credit", "paid in"]
+outflow = ["uscite", "addebiti", "addebiti (euro)", "dare", "debit", "paid out"]
+status = ["stato", "state", "status"]
+currency = ["divisa", "currency", "valuta divisa"]
+balance = ["saldo", "balance", "saldo contabile"]
+skip_status = ["autorizzat", "non contabilizzat", "in attesa", "pending", "declined", "reverted", "rifiutat", "annullat"]

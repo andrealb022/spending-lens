@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: uncategorised-leftovers
+expected_outcome: |
+  Writes an overrides file for merchants the dictionary does not know and runs
+  the engine again, instead of leaving them uncategorised or asking about each.
+---
+tags: [spending-lens]
+max_turns: 25
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Bash]

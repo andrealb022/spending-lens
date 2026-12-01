@@ -1,0 +1,47 @@
+# Italian 730 return: spending categories that may be deductible (19%).
+# The report lists CANDIDATES only: deductibility depends on documents
+# (receipts with tax code, invoices), on who the spending was for, on limits
+# and on income. Card and bank payments are traceable, cash is not.
+verified = 2026-12-01
+
+[health]
+it = "Spese sanitarie"
+en = "Medical expenses"
+rule_it = "19% sulla parte oltre 129,11 €. Serve lo scontrino parlante o la fattura con il codice fiscale; molte spese sono già nel 730 precompilato (Sistema Tessera Sanitaria)."
+rule_en = "19% of the amount above €129.11. Needs a receipt or invoice with the tax code; many are already in the pre-filled return."
+sources = ["https://fiscomania.com/modello-730/", "https://tg24.sky.it/economia/2026/04/10/detrazioni-fiscali-spese-mediche-730-2026"]
+
+[vet]
+it = "Spese veterinarie"
+en = "Vet expenses"
+rule_it = "19% sulla parte oltre 129,11 €, fino a 550 € di spesa. Pagamento tracciabile (salvo farmaci)."
+rule_en = "19% of the amount above €129.11, up to €550 of spending. Traceable payment required (except medicines)."
+sources = ["https://fiscomania.com/detrazione-spese-veterinarie/"]
+
+[education]
+it = "Istruzione"
+en = "Education"
+rule_it = "19%, con limiti per le scuole (fino a 1.000 € per studente) e per le università non statali. Pagamento tracciabile."
+rule_en = "19%, with limits for schools (up to €1,000 per student) and private universities. Traceable payment required."
+sources = ["https://cafinforma.it/?p=1832"]
+
+[childcare]
+it = "Asilo nido"
+en = "Childcare (nursery)"
+rule_it = "19%, fino a circa 632 € per figlio. Pagamento tracciabile."
+rule_en = "19%, up to about €632 per child. Traceable payment required."
+sources = ["https://quickfisco.it/?p=36259"]
+
+[sport]
+it = "Sport dei figli (5–18 anni)"
+en = "Children's sport (ages 5–18)"
+rule_it = "Solo per ragazzi da 5 a 18 anni presso associazioni o impianti sportivi: 19% fino a 210 € per figlio. Non vale per la palestra degli adulti."
+rule_en = "Only for children aged 5–18 at sports clubs or facilities: 19% up to €210 per child. Not for adults' gyms."
+sources = ["https://cafinforma.it/?p=1832"]
+
+[public_transport]
+it = "Abbonamenti al trasporto pubblico"
+en = "Public transport passes"
+rule_it = "19% fino a 250 € complessivi. Solo abbonamenti, non i biglietti singoli."
+rule_en = "19% up to €250 in total. Passes only, not single tickets."
+sources = ["https://cafinforma.it/?p=1832"]

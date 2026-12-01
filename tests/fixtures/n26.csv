@@ -1,0 +1,5 @@
+Booking Date,Value Date,Partner Name,Partner Iban,Type,Payment Reference,Account Name,Amount (EUR),Original Amount,Original Currency,Exchange Rate
+2026-10-02,2026-10-02,Conad,,Presentment,,Main Account,-42.10,,,
+2026-10-03,2026-10-03,Amazon,,Presentment,,Main Account,-19.90,,,
+2026-10-27,2026-10-27,ACME SPA,IT00X0000000000000000000000,Credit Transfer,Stipendio ottobre,Main Account,1850.00,,,
+2026-10-28,2026-10-28,Apple,,Presentment,,Main Account,-9.99,-11.50,USD,0.87

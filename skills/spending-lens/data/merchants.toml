@@ -1,0 +1,275 @@
+# Categories and the merchant keywords that map to them.
+#
+# Keywords are matched as whole words (or word prefixes ending in *) against
+# the transaction description, upper-cased and stripped of punctuation.
+# The first category whose keyword matches wins, in the order of this file.
+# Add your own with an overrides file (references/overrides.md) rather than
+# editing this one.
+#
+# kind: expense | income | transfer | cash | fee
+# sign: "out" matches only money out, "in" only money in, "any" both.
+
+[[category]]
+id = "income"
+kind = "income"
+sign = "in"
+it = "Entrate e stipendio"
+en = "Income and salary"
+keywords = ["STIPENDIO", "EMOLUMENTI", "RETRIBUZIONE", "PENSIONE", "INPS", "CEDOLINO", "SALARY", "PAYROLL",
+            "RIMBORSO 730", "RIMBORSO IRPEF", "ASSEGNO UNICO", "INTERESSI CREDITORI", "CASHBACK"]
+
+[[category]]
+id = "transfers"
+kind = "transfer"
+sign = "any"
+it = "Giroconti e ricariche"
+en = "Own transfers and top-ups"
+keywords = ["GIROCONTO", "GIROFONDO", "TRASFERIMENTO TRA CONTI", "RICARICA CARTA", "RICARICA POSTEPAY",
+            "TOP UP", "TOPUP", "TOP-UP", "SALVADANAIO", "TO POCKET", "FROM POCKET", "REVOLUT", "RICARICA REVOLUT", "RICARICA HYPE", "RICARICA SATISPAY", "SAVINGS VAULT", "VERSAMENTO CONTANTI"]
+
+[[category]]
+id = "cash"
+kind = "cash"
+sign = "out"
+it = "Prelievi contanti"
+en = "Cash withdrawals"
+keywords = ["PRELIEVO", "PRELIEVI", "PREL BANCOMAT", "PRELEVAMENTO", "CASH WITHDRAWAL", "CASH AT", "ATM WITHDRAWAL"]
+
+[[category]]
+id = "bank_fees"
+kind = "fee"
+sign = "out"
+it = "Costi bancari"
+en = "Bank costs"
+keywords = ["CANONE MENSILE", "CANONE CONTO", "CANONE CARTA", "QUOTA ANNUA", "COMMISSIONE", "COMMISSIONI",
+            "COMM", "IMPOSTA DI BOLLO", "IMPOSTA BOLLO", "BOLLO SU C/C", "BOLLO E/C", "SPESE TENUTA CONTO",
+            "SPESE INVIO", "COMPETENZE", "INTERESSI DEBITORI", "INTERESSI PASSIVI", "ADDEBITO SERVIZIO",
+            "SERVIZIO BASE", "FEE", "FX FEE", "PIANO PREMIUM", "PIANO METAL", "PIANO PLUS", "N26 YOU", "N26 METAL"]
+
+[[category]]
+id = "taxes"
+kind = "expense"
+sign = "out"
+it = "Tasse e pubblica amministrazione"
+en = "Taxes and public administration"
+keywords = ["F24", "AGENZIA ENTRATE", "AGENZIA DELLE ENTRATE", "PAGOPA", "PAGO PA", "TARI", "IMU", "BOLLO AUTO",
+            "TASSA AUTOMOBILISTICA", "ACI BOLLO", "COMUNE DI", "ANAGRAFE", "PASSAPORTO", "MOTORIZZAZIONE",
+            "CONTRAVVENZIONE", "MULTA", "AGENZIA RISCOSSIONE"]
+
+[[category]]
+id = "housing"
+kind = "expense"
+sign = "out"
+it = "Casa: affitto, mutuo, condominio"
+en = "Home: rent, mortgage, building fees"
+keywords = ["AFFITTO", "CANONE LOCAZIONE", "LOCAZIONE", "RATA MUTUO", "MUTUO", "CONDOMINIO", "AMMINISTRAZIONE CONDOMINIO"]
+
+[[category]]
+id = "utilities"
+kind = "expense"
+sign = "out"
+it = "Bollette luce, gas, acqua"
+en = "Utilities"
+keywords = ["ENEL", "SERVIZIO ELETTRICO NAZIONALE", "HERA", "A2A", "IREN", "EDISON", "ACEA", "PLENITUDE",
+            "ENI GAS E LUCE", "SORGENIA", "OCTOPUS ENERGY", "ILLUMIA", "E.ON", "EON ENERGIA", "ENGIE", "AGSM",
+            "ACQUEDOTTO", "GORI", "SMAT", "METROPOLITANA MILANESE", "ABBANOA", "PUBLIACQUA", "ESTRA", "DOLOMITI ENERGIA"]
+
+[[category]]
+id = "telecom"
+kind = "expense"
+sign = "out"
+it = "Telefono e internet"
+en = "Phone and internet"
+keywords = ["TIM", "TELECOM ITALIA", "VODAFONE", "WINDTRE", "WIND TRE", "ILIAD", "FASTWEB", "HO MOBILE",
+            "VERY MOBILE", "KENA", "POSTEMOBILE", "COOPVOCE", "SKY WIFI", "TISCALI", "EOLO", "LYCAMOBILE"]
+
+[[category]]
+id = "digital_subscriptions"
+kind = "expense"
+sign = "out"
+it = "Abbonamenti digitali"
+en = "Digital subscriptions"
+subscription = true
+keywords = ["NETFLIX", "SPOTIFY", "DISNEY PLUS", "DISNEYPLUS", "DISNEY+", "DAZN", "PRIME VIDEO", "AMAZON PRIME",
+            "PRIME MEMBERSHIP", "APPLE.COM/BILL", "APPLE COM BILL", "ICLOUD", "GOOGLE ONE", "YOUTUBE PREMIUM",
+            "GOOGLE STORAGE", "NOW TV", "NOWTV", "SKY ITALIA", "PARAMOUNT", "INFINITY", "TIMVISION", "AUDIBLE",
+            "KINDLE UNLIMITED", "MICROSOFT 365", "MICROSOFT*", "XBOX GAME PASS", "PLAYSTATION PLUS", "NINTENDO",
+            "OPENAI", "CHATGPT", "ANTHROPIC", "CLAUDE.AI", "ADOBE", "DROPBOX", "CANVA", "DUOLINGO", "NOTION",
+            "LINKEDIN PREMIUM", "PATREON", "TWITCH", "CRUNCHYROLL", "STORYTEL", "IL POST", "CORRIERE", "REPUBBLICA"]
+
+[[category]]
+id = "groceries"
+kind = "expense"
+sign = "out"
+it = "Spesa alimentare"
+en = "Groceries"
+keywords = ["ESSELUNGA", "CONAD", "COOP", "IPERCOOP", "LIDL", "EUROSPIN", "CARREFOUR", "PAM", "PANORAMA",
+            "IPER", "BENNET", "TIGROS", "MD SPA", "MD DISCOUNT", "PENNY", "ALDI", "DESPAR", "SPAR", "INTERSPAR",
+            "EUROSPAR", "DECO", "SIGMA", "CRAI", "TODIS", "IN'S", "INS MERCATO", "FAMILA", "NATURASI", "U2",
+            "SUPERMERCATO", "MINIMARKET", "ALIMENTARI", "PANIFICIO", "MACELLERIA", "FRUTTA", "ORTOFRUTTA",
+            "EATALY", "CORTILIA", "GROCERY", "SUPERMARKET", "TUODI", "DOK", "BASKO", "ARD DISCOUNT", "PRIX"]
+
+[[category]]
+id = "restaurants"
+kind = "expense"
+sign = "out"
+it = "Ristoranti e bar"
+en = "Restaurants and cafés"
+keywords = ["RISTORANTE", "TRATTORIA", "OSTERIA", "PIZZERIA", "BAR", "CAFFE", "CAFFÈ", "CAFE", "PASTICCERIA",
+            "GELATERIA", "PUB", "SUSHI", "MCDONALD", "MC DONALD", "BURGER KING", "OLD WILD WEST", "ROADHOUSE",
+            "STARBUCKS", "AUTOGRILL", "CHEF EXPRESS", "POKE", "KEBAB", "TAVOLA CALDA", "ROSTICCERIA", "BISTROT"]
+
+[[category]]
+id = "food_delivery"
+kind = "expense"
+sign = "out"
+it = "Cibo a domicilio"
+en = "Food delivery"
+keywords = ["GLOVO", "DELIVEROO", "JUST EAT", "JUSTEAT", "UBER EATS", "UBEREATS", "TOO GOOD TO GO"]
+
+[[category]]
+id = "transport"
+kind = "expense"
+sign = "out"
+it = "Trasporti"
+en = "Transport"
+public_transport = true
+keywords = ["TRENITALIA", "TRENORD", "ITALO", "NTV", "ATM MILANO", "ATM SPA", "ATAC", "GTT", "ANM", "AMT",
+            "TPER", "ACTV", "AMAT", "BUSITALIA", "COTRAL", "SEPSA", "EAV", "FLIXBUS", "MARINO BUS", "UBER",
+            "FREE NOW", "FREENOW", "IT TAXI", "TAXI", "BOLT", "LIME", "RIDEDOTT", "DOTT SCOOTER", "TIER", "BIRD", "ENJOY", "SHARE NOW",
+            "ZITYMOVE", "BIKEMI", "MYCICERO", "TRAINLINE", "OMIO", "METROPOLITANA"]
+
+[[category]]
+id = "car"
+kind = "expense"
+sign = "out"
+it = "Auto: carburante, pedaggi, parcheggi"
+en = "Car: fuel, tolls, parking"
+keywords = ["ENI", "ENILIVE", "Q8", "IP STAZIONE", "IPLANET", "ESSO", "TAMOIL", "API", "IES", "REPSOL", "SHELL",
+            "TOTALENERGIES", "CARBURANTI", "DISTRIBUTORE", "BENZINA", "AUTOSTRADE", "AUTOSTRADA", "TELEPASS",
+            "UNIPOLMOVE", "UNIPOL MOVE", "EASYPARK", "PARCHEGGIO", "PARKING", "SABA", "APCOA", "AUTOLAVAGGIO",
+            "OFFICINA", "GOMMISTA", "REVISIONE", "TAGLIANDO", "ESSELUNGA CARBURANTI"]
+
+[[category]]
+id = "insurance"
+kind = "expense"
+sign = "out"
+it = "Assicurazioni"
+en = "Insurance"
+keywords = ["ASSICURAZION*", "UNIPOL", "UNIPOLSAI", "GENERALI", "ALLIANZ", "AXA", "ZURICH", "REALE MUTUA",
+            "CATTOLICA", "GENERTEL", "LINEAR", "CONTE.IT", "PRIMA ASSICURAZIONI", "VERTI", "QUIXA", "DIRECT LINE",
+            "POSTE ASSICURA", "VITTORIA ASSICURAZIONI", "HELVETIA", "SARA ASSICURAZIONI", "ITAS"]
+
+[[category]]
+id = "pets_vet"
+kind = "expense"
+sign = "out"
+it = "Veterinario"
+en = "Vet"
+deduction = "vet"
+keywords = ["VETERINAR*", "CLINICA VETERINARIA", "AMBULATORIO VETERINARIO", "OSPEDALE VETERINARIO"]
+
+[[category]]
+id = "health"
+kind = "expense"
+sign = "out"
+it = "Salute"
+en = "Health"
+deduction = "health"
+keywords = ["FARMACIA", "FARMACIE", "PARAFARMACIA", "OSPEDALE", "ASL", "ASST", "AUSL", "ULSS", "TICKET SANITARIO",
+            "POLIAMBULATORIO", "AMBULATORIO", "CENTRO MEDICO", "MEDICO", "DOTT", "DOTT.SSA", "STUDIO MEDICO",
+            "DENTISTA", "DENTISTIC*", "ODONTOIATR*", "DENTAL", "OTTICA", "OTTICO", "LABORATORIO ANALISI", "SYNLAB", "CDI",
+            "CENTRO DIAGNOSTICO", "FISIOTERAP*", "PSICOLOG*", "OSTEOPAT*", "LOGOPED*", "NUTRIZIONIST*",
+            "SANTAGOSTINO", "HUMANITAS", "SAN RAFFAELE", "GRUPPO SAN DONATO", "AUXOLOGICO", "CLINICA", "ORTOPEDIA",
+            "SANITARIA"]
+
+[[category]]
+id = "pets"
+kind = "expense"
+sign = "out"
+it = "Animali"
+en = "Pets"
+keywords = ["ARCAPLANET", "ISOLA DEI TESORI", "MAXI ZOO", "ZOOPLUS", "PET SHOP", "PETSHOP", "TOELETTATURA"]
+
+[[category]]
+id = "education"
+kind = "expense"
+sign = "out"
+it = "Istruzione"
+en = "Education"
+deduction = "education"
+keywords = ["UNIVERSITA", "UNIVERSITÀ", "ATENEO", "POLITECNICO", "TASSE UNIVERSITARIE", "SCUOLA", "ISTITUTO COMPRENSIVO",
+            "LICEO", "MENSA SCOLASTICA", "REFEZIONE SCOLASTICA", "RETTA SCOLASTICA", "CONSERVATORIO"]
+
+[[category]]
+id = "childcare"
+kind = "expense"
+sign = "out"
+it = "Asilo nido"
+en = "Childcare"
+deduction = "childcare"
+keywords = ["ASILO NIDO", "MICRONIDO", "NIDO D'INFANZIA", "NIDO INFANZIA"]
+
+[[category]]
+id = "sport"
+kind = "expense"
+sign = "out"
+it = "Sport e palestra"
+en = "Sport and gym"
+deduction = "sport"
+keywords = ["PALESTRA", "FITNESS", "MCFIT", "VIRGIN ACTIVE", "GETFIT", "ANYTIME FITNESS", "FIT ACTIVE",
+            "PISCINA", "ASD", "SSD", "POLISPORTIVA", "CALCIO", "TENNIS", "PADEL", "DANZA", "YOGA", "PILATES",
+            "CROSSFIT", "ARRAMPICATA", "DECATHLON"]
+
+[[category]]
+id = "travel"
+kind = "expense"
+sign = "out"
+it = "Viaggi e alloggi"
+en = "Travel and stays"
+keywords = ["BOOKING.COM", "BOOKING COM", "AIRBNB", "EXPEDIA", "HOTEL", "B&B", "BNB", "OSTELLO", "HOSTEL",
+            "RYANAIR", "EASYJET", "WIZZ", "ITA AIRWAYS", "VUELING", "VOLOTEA", "LUFTHANSA", "AIR FRANCE",
+            "TRIVAGO", "EDREAMS", "LASTMINUTE", "TRAGHETTI", "MOBY", "TIRRENIA", "GRIMALDI", "GNV", "CAREMAR"]
+
+[[category]]
+id = "shopping"
+kind = "expense"
+sign = "out"
+it = "Acquisti online e negozi"
+en = "Shopping"
+keywords = ["AMAZON", "AMZN", "ZALANDO", "SHEIN", "TEMU", "ALIEXPRESS", "EBAY", "VINTED", "SUBITO",
+            "MEDIAWORLD", "UNIEURO", "EURONICS", "TRONY", "EXPERT", "APPLE STORE", "IKEA", "LEROY MERLIN",
+            "BRICOMAN", "BRICO", "OBI", "TECNOMAT", "MONDO CONVENIENZA", "ACTION", "TIGER", "FLYING TIGER",
+            "H&M", "ZARA", "OVS", "PRIMARK", "UNIQLO", "BERSHKA", "PULL&BEAR", "STRADIVARIUS", "CALZEDONIA",
+            "INTIMISSIMI", "TEZENIS", "FOOT LOCKER", "NIKE", "ADIDAS", "SEPHORA", "DOUGLAS", "KIKO", "ACQUA E SAPONE",
+            "TIGOTA", "FELTRINELLI", "MONDADORI", "GIUNTI", "LIBRERIA", "COIN", "RINASCENTE", "UPIM", "PITTAROSSO"]
+
+[[category]]
+id = "leisure"
+kind = "expense"
+sign = "out"
+it = "Tempo libero"
+en = "Leisure"
+keywords = ["CINEMA", "UCI", "THE SPACE", "TICKETONE", "TICKETMASTER", "VIVATICKET", "TEATRO", "MUSEO",
+            "CONCERTO", "STEAM", "EPIC GAMES", "PLAYSTATION", "XBOX", "PARCO", "GARDALAND", "MIRABILANDIA"]
+
+[[category]]
+id = "personal_care"
+kind = "expense"
+sign = "out"
+it = "Cura della persona"
+en = "Personal care"
+keywords = ["PARRUCCHIER*", "BARBIER*", "BARBER", "ESTETICA", "CENTRO ESTETICO", "NAILS", "CENTRO BENESSERE"]
+
+[[category]]
+id = "donations"
+kind = "expense"
+sign = "out"
+it = "Donazioni"
+en = "Donations"
+keywords = ["DONAZIONE", "EMERGENCY", "UNICEF", "MEDICI SENZA FRONTIERE", "SAVE THE CHILDREN", "AIRC", "WWF", "CROCE ROSSA"]
+
+# ---------------------------------------------------------------------------
+# Payment intermediaries: the real merchant is unknown from the bank line.
+[intermediaries]
+keywords = ["PAYPAL", "SATISPAY", "SUMUP", "NEXI", "STRIPE", "KLARNA", "SCALAPAY", "GOOGLE PAY", "APPLE PAY"]

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fineco-italian
+expected_outcome: |
+  Runs the engine on a Fineco export and a Revolut CSV, replies in Italian
+  with the main findings and delivers the HTML report.
+---
+tags: [spending-lens]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Bash]

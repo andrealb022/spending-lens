@@ -1,0 +1,11 @@
+dist/
+*.zip
+evals/results/
+skills/spending-lens/evals/results/
+*-workspace/
+.DS_Store
+__pycache__/
+*.html
+report*.html
+!examples/*.html
+tests/fixtures/_*

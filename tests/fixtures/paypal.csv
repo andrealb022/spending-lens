@@ -1,0 +1,6 @@
+Date,Time,TimeZone,Name,Type,Status,Currency,Gross,Fee,Net,From Email Address,To Email Address,Transaction ID,Balance
+05/09/2026,10:01:02,CEST,Zalando SE,Express Checkout Payment,Completed,EUR,-59.90,0.00,-59.90,,,1A,0.00
+05/09/2026,10:01:02,CEST,,General Card Deposit,Completed,EUR,59.90,0.00,59.90,,,1B,59.90
+21/09/2026,18:30:00,CEST,Vinted,Express Checkout Payment,Completed,EUR,-18.00,0.00,-18.00,,,2A,0.00
+21/09/2026,18:30:00,CEST,,Bank Deposit to PP Account,Completed,EUR,18.00,0.00,18.00,,,2B,18.00
+25/09/2026,09:00:00,CEST,Mario Bianchi,Mobile Payment,Pending,EUR,-10.00,0.00,-10.00,,,3A,0.00

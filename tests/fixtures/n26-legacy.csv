@@ -1,0 +1,4 @@
+Date,Payee,Account number,Transaction type,Payment reference,Amount (EUR),Amount (Foreign Currency),Type Foreign Currency,Exchange Rate
+2026-03-02,Esselunga,,MasterCard Payment,,-54.20,,,
+2026-03-05,ACME SPA,IT00X0000000000000000000000,Income,Stipendio marzo,1800.00,,,
+2026-03-09,Netflix,,MasterCard Payment,,-13.99,,,

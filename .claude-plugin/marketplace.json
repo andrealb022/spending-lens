@@ -1,0 +1,12 @@
+{
+  "name": "andrealb022-skills",
+  "description": "Agent skills by andrealb022",
+  "owner": { "name": "andrealb022", "url": "https://github.com/andrealb022" },
+  "plugins": [
+    {
+      "name": "spending-lens",
+      "source": "./",
+      "description": "Analyses bank and payment-app exports into an offline HTML report: categories, subscriptions, bank costs, anomalies, possible 730 deductions."
+    }
+  ]
+}
