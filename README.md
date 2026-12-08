@@ -128,6 +128,14 @@ npx skills add andrealb022/spending-lens -g     # all projects
 The agent needs to be able to run Python 3.11+.
 </details>
 
+<details>
+<summary><b>Agensi: one-click install</b></summary>
+
+Spending Lens is also on [Agensi](https://agensi.io), the skill marketplace for
+Claude Code, Codex, Cursor and other agents. Install it from there and new
+versions reach your agent automatically.
+</details>
+
 ### Usage
 
 Export the movements from your bank's website or app (3 to 12 months works
@@ -277,6 +285,14 @@ npx skills add andrealb022/spending-lens -g     # tutti i progetti
 ```
 
 L'agente deve poter eseguire Python 3.11 o successivo.
+</details>
+
+<details>
+<summary><b>Agensi: installazione in un clic</b></summary>
+
+Spending Lens è anche su [Agensi](https://agensi.io), il marketplace di skill per
+Claude Code, Codex, Cursor e altri agenti. Installala da lì e le nuove
+versioni arrivano all'agente in automatico.
 </details>
 
 ### Come si usa
