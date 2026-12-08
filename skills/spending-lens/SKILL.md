@@ -2,6 +2,7 @@
 name: spending-lens
 description: Analyses bank and payment-app exports (CSV, Excel) into an offline HTML report - spending by category, subscriptions, bank costs, anomalies, possible Italian 730 deductions.
 license: MIT
+compatibility: Requires Python 3.11+ (standard library only, no network access).
 ---
 
 # Spending Lens
